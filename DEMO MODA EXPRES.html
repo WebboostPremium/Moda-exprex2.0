@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moda Expres – Estilo que te define</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #12100c;
+    --dark-2: #1a1612;
+    --sand: #c5a47e;
+    --sand-light: #d4b896;
+    --cream: #f5ede0;
+    --cream-muted: rgba(245, 237, 224, 0.65);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --wa-green: #25d366;
+    --radius-xl: 40px;
+    --radius-lg: 28px;
+    --radius-md: 20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--cream);
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--sand); border-radius: 3px; }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+  }
+
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+
+  /* ═══ NAV ═══ */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 32px;
+    background: rgba(10, 10, 10, 0.55);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .nav-inner {
+    width: 100%;
+    max-width: 1320px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.45rem;
+    letter-spacing: 0.12em;
+    color: var(--cream);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--cream-muted);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .nav-shipping {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--cream-muted);
+    white-space: nowrap;
+  }
+
+  .nav-shipping svg { color: var(--sand); flex-shrink: 0; }
+
+  .nav-cart {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--cream-muted);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .nav-cart:hover { color: var(--cream); }
+  .nav-cart strong { color: var(--cream); font-weight: 600; }
+
+  .btn-escribenos {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-escribenos:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .btn-escribenos .wa-icon {
+    width: 18px;
+    height: 18px;
+    background: var(--wa-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--cream);
+    border-radius: 2px;
+  }
+
+  /* ═══ HERO ═══ */
+  .hero-section {
+    padding-top: 96px;
+    margin-bottom: 24px;
+  }
+
+  .hero-card {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    min-height: 520px;
+    border: 1px solid var(--glass-border);
+  }
+
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(105deg, rgba(10, 8, 6, 0.92) 0%, rgba(10, 8, 6, 0.55) 42%, rgba(10, 8, 6, 0.25) 68%, rgba(10, 8, 6, 0.45) 100%),
+      url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1600&q=80') center/cover no-repeat;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 56px 56px 48px;
+    min-height: 520px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sand-light);
+    margin-bottom: 22px;
+    backdrop-filter: blur(12px);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.03em;
+    color: var(--cream);
+    margin-bottom: 18px;
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--cream-muted);
+    max-width: 360px;
+    margin-bottom: 32px;
+    line-height: 1.65;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .btn-catalog {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 50px;
+    background: rgba(20, 16, 12, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--cream);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .btn-catalog:hover {
+    background: rgba(30, 24, 18, 0.95);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+  }
+
+  .btn-wa-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--glass-border);
+    color: var(--cream);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(12px);
+    transition: all 0.25s;
+  }
+
+  .btn-wa-hero:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .btn-wa-hero svg { color: var(--wa-green); }
+
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    color: rgba(245, 237, 224, 0.5);
+  }
+
+  .trust-item svg { color: var(--sand); flex-shrink: 0; }
+
+  /* Hero visual – glass bubble */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+  }
+
+  .sphere-wrap {
+    position: relative;
+    width: 340px;
+    height: 340px;
+  }
+
+  .sphere {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: radial-gradient(ellipse 40% 35% at 32% 28%, rgba(255, 255, 255, 0.35) 0%, transparent 55%),
+      radial-gradient(ellipse at center, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.15) 100%);
+    box-shadow:
+      inset 0 0 80px rgba(255, 255, 255, 0.04),
+      0 40px 80px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .sphere img {
+    width: 72%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.4));
+    transform: translateY(4%);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(4px);
+    animation: bubble-drift var(--d, 5s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  @keyframes bubble-drift {
+    0%, 100% { transform: translate(0, 0); opacity: 0.7; }
+    50% { transform: translate(var(--x, 0), var(--y, -8px)); opacity: 1; }
+  }
+
+  .hero-slider {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.78rem;
+    color: rgba(245, 237, 224, 0.45);
+  }
+
+  .slide-arrows { display: flex; gap: 8px; }
+
+  .slide-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--cream);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: background 0.2s;
+  }
+
+  .slide-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+  /* ═══ SECTIONS ═══ */
+  .section-block {
+    margin-bottom: 24px;
+    border-radius: var(--radius-xl);
+    padding: 48px 48px 52px;
+  }
+
+  .section-head {
+    margin-bottom: 36px;
+  }
+
+  .section-head h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    letter-spacing: 0.04em;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+
+  .section-head p {
+    font-size: 0.85rem;
+    color: var(--cream-muted);
+  }
+
+  /* Categories */
+  .cats-row {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+
+  .cats-row::-webkit-scrollbar { display: none; }
+
+  .cat-item {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .cat-ring {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    padding: 3px;
+    background: transparent;
+    transition: all 0.35s ease;
+  }
+
+  .cat-item:hover .cat-ring,
+  .cat-item.active .cat-ring {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(197, 164, 126, 0.6));
+    box-shadow: 0 0 28px rgba(197, 164, 126, 0.35);
+  }
+
+  .cat-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    display: block;
+  }
+
+  .cat-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--cream-muted);
+    transition: color 0.2s;
+  }
+
+  .cat-item:hover .cat-label,
+  .cat-item.active .cat-label { color: var(--cream); }
+
+  /* Catalog */
+  .catalog-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .sidebar {
+    border-radius: var(--radius-md);
+    padding: 28px 22px;
+  }
+
+  .sidebar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-sub {
+    font-size: 0.8rem;
+    color: var(--cream-muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .filter-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.86rem;
+    color: var(--cream-muted);
+    margin-bottom: 4px;
+    transition: all 0.2s;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+  }
+
+  .filter-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--cream);
+  }
+
+  .filter-item.active {
+    background: rgba(197, 164, 126, 0.12);
+    color: var(--sand-light);
+    font-weight: 500;
+  }
+
+  .filter-count {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(245, 237, 224, 0.45);
+  }
+
+  .filter-item.active .filter-count {
+    background: rgba(197, 164, 126, 0.2);
+    color: var(--sand-light);
+  }
+
+  .btn-ver-todo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(197, 164, 126, 0.35);
+    background: rgba(197, 164, 126, 0.08);
+    color: var(--sand-light);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .btn-ver-todo:hover {
+    background: rgba(197, 164, 126, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .sort-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 22px;
+  }
+
+  .sort-select {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--glass-border);
+    color: var(--cream);
+    padding: 10px 36px 10px 16px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23f5ede0' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .product-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.04);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(197, 164, 126, 0.25);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+  }
+
+  .product-img-wrap {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: #1a1410;
+  }
+
+  .product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 10px;
+    border-radius: 50px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: rgba(10, 10, 10, 0.75);
+    border: 1px solid rgba(197, 164, 126, 0.35);
+    color: var(--sand-light);
+    backdrop-filter: blur(8px);
+  }
+
+  .product-badge.sale {
+    border-color: rgba(255, 100, 100, 0.4);
+    color: #ff9a9a;
+  }
+
+  .product-like {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: rgba(10, 10, 10, 0.5);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: rgba(245, 237, 224, 0.55);
+    transition: all 0.2s;
+  }
+
+  .product-like:hover,
+  .product-like.liked {
+    color: #ff7070;
+    border-color: rgba(255, 100, 100, 0.4);
+    background: rgba(255, 80, 80, 0.15);
+  }
+
+  .product-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+  }
+
+  .product-dots span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .product-dots span.active {
+    width: 14px;
+    border-radius: 3px;
+    background: var(--sand);
+  }
+
+  .product-body {
+    padding: 14px 16px 18px;
+  }
+
+  .product-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .product-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--sand);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+
+  .btn-details {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--cream-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .btn-details:hover { color: var(--cream); }
+
+  /* Promo */
+  .promo-card {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    background: linear-gradient(120deg, rgba(26, 20, 14, 0.95) 0%, rgba(18, 14, 10, 0.98) 100%);
+    backdrop-filter: blur(20px);
+  }
+
+  .promo-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    align-items: center;
+    gap: 32px;
+    padding: 44px 52px;
+    min-height: 200px;
+  }
+
+  .promo-bag {
+    display: flex;
+    justify-content: center;
+  }
+
+  .promo-bag img {
+    max-width: 200px;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+  }
+
+  .promo-center { text-align: center; }
+
+  .promo-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 8px;
+  }
+
+  .promo-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 18px;
+  }
+
+  .promo-title em {
+    font-style: normal;
+    color: var(--sand);
+  }
+
+  .promo-coupon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .promo-coupon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  }
+
+  .promo-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .promo-wa-text {
+    font-size: 0.88rem;
+    color: var(--cream-muted);
+    max-width: 220px;
+    line-height: 1.5;
+  }
+
+  .promo-wa-text strong {
+    display: block;
+    color: var(--cream);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .btn-wa-glow {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--wa-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 0 40px rgba(37, 211, 102, 0.45), 0 8px 24px rgba(37, 211, 102, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .btn-wa-glow:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 56px rgba(37, 211, 102, 0.55), 0 12px 32px rgba(37, 211, 102, 0.4);
+  }
+
+  /* Footer */
+  .footer-wrap {
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+    margin-top: 24px;
+  }
+
+ .footer-trust {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 36px 48px;
+  border-bottom: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ===== FIX DEFINITIVO ===== */
+
+/* Grid adaptable REAL */
+.footer-trust {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* Card bien estructurada */
+.trust-card {
+  display: flex;
+  align-items: center; /* 👈 clave */
+  gap: 14px;
+  padding: 12px 16px;
+  min-height: 60px;
+}
+
+/* Icono fijo */
+.trust-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+}
+
+/* Contenido limpio */
+.trust-card div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Texto controlado */
+.trust-card strong {
+  font-size: 0.9rem;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.trust-card span {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: rgba(245, 237, 224, 0.5);
+}
+
+/* MOBILE EXTRA (importante) */
+@media (max-width: 600px) {
+  .footer-trust {
+    grid-template-columns: 1fr;
+    padding: 24px 16px;
+  }
+}
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 22px 48px;
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .footer-links a {
+    font-size: 0.76rem;
+    color: rgba(245, 237, 224, 0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--cream); }
+
+  .footer-copy {
+    font-size: 0.74rem;
+    color: rgba(245, 237, 224, 0.35);
+  }
+
+  /* Floating WA */
+  .floating-wa {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 999;
+  }
+
+  .floating-wa a {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--wa-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 8px 28px rgba(37, 211, 102, 0.4);
+    transition: transform 0.3s;
+    animation: wa-pulse 3s ease-in-out infinite;
+  }
+
+  .floating-wa a:hover { transform: scale(1.1); }
+
+  @keyframes wa-pulse {
+    0%, 100% { box-shadow: 0 8px 28px rgba(37, 211, 102, 0.4); }
+    50% { box-shadow: 0 8px 36px rgba(37, 211, 102, 0.65); }
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(10, 8, 6, 0.98);
+    backdrop-filter: blur(30px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+  }
+
+  .mobile-menu.open { transform: translateX(0); }
+
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .mobile-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--cream);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 1100px) {
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+    .promo-inner { grid-template-columns: 1fr; text-align: center; }
+    .promo-right { align-items: center; text-align: center; }
+    .promo-bag { order: -1; }
+  }
+
+  @media (max-width: 900px) {
+    .nav-links, .nav-shipping { display: none; }
+    .hamburger { display: flex; }
+
+    .hero-inner {
+      grid-template-columns: 1fr;
+      padding: 40px 28px 80px;
+      text-align: center;
+    }
+
+    .hero-sub { max-width: 100%; margin-left: auto; margin-right: auto; }
+    .hero-ctas, .hero-trust { justify-content: center; }
+    .hero-visual { order: -1; min-height: 300px; }
+    .sphere-wrap { width: 260px; height: 260px; }
+    .hero-slider { right: 50%; transform: translateX(50%); bottom: 16px; }
+
+    .section-block { padding: 36px 24px; }
+    .catalog-layout { grid-template-columns: 1fr; }
+    .sidebar { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px; }
+    .sidebar-title, .sidebar-sub { width: 100%; }
+    .filter-item { width: auto; flex: 0 0 auto; }
+    .btn-ver-todo { width: 100%; margin-top: 12px; }
+
+    .footer-trust { grid-template-columns: repeat(2, 1fr); padding: 28px 24px; }
+    .footer-bottom { flex-direction: column; text-align: center; padding: 20px 24px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 520px) {
+    .nav-cart span:not(strong) { display: none; }
+    .products-grid { gap: 12px; }
+    .cat-ring { width: 76px; height: 76px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobile()" aria-label="Cerrar">✕</button>
+  <a href="#inicio" onclick="closeMobile()">Inicio</a>
+  <a href="#catalogo" onclick="closeMobile()">Catálogo</a>
+  <a href="#novedades" onclick="closeMobile()">Novedades</a>
+  <a href="#ofertas" onclick="closeMobile()">Ofertas</a>
+  <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#inicio" class="nav-logo">MODA EXPRES</a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#novedades">Novedades</a></li>
+      <li><a href="#ofertas">Ofertas</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-shipping">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Envíos a todo el país
+      </div>
+      <div class="nav-cart">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span>Carrito</span> <strong>0</strong>
+      </div>
+      <a class="btn-escribenos" href="https://wa.me/50378227317?text=Hola%2C%20quiero%20contactar%20a%20Moda%20Expres" target="_blank" rel="noopener">
+        <span class="wa-icon">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </span>
+        Escríbenos
+      </a>
+      <button class="hamburger" onclick="openMobile()" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- HERO -->
+  <section class="hero-section" id="inicio">
+    <div class="hero-card glass reveal">
+      <div class="hero-bg-img"></div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <span class="hero-badge">Nueva colección</span>
+          <h1 class="hero-title">ESTILO QUE<br>TE DEFINE</h1>
+          <p class="hero-sub">Descubre nuestra colección de prendas y accesorios pensados para ti. Calidad premium, estilo único.</p>
+          <div class="hero-ctas">
+            <a href="#catalogo" class="btn-catalog">
+              Ver catálogo
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://wa.me/50378227317?text=Hola%2C%20quiero%20comprar%20en%20Moda%20Expres" target="_blank" rel="noopener" class="btn-wa-hero">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Comprar por WhatsApp
+            </a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Productos de calidad
+            </div>
+            <div class="trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+              Cambios fáciles
+            </div>
+            <div class="trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              Pago seguro y protegido
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="sphere-wrap">
+            <div class="bubble" style="width:48px;height:48px;top:0;right:5%;--d:6s;--delay:0s;--x:-6px;--y:-10px"></div>
+            <div class="bubble" style="width:24px;height:24px;top:20%;right:0;--d:4s;--delay:1s;--x:5px;--y:-12px"></div>
+            <div class="bubble" style="width:36px;height:36px;top:72%;left:-2%;--d:5.5s;--delay:.3s;--x:-8px;--y:8px"></div>
+            <div class="bubble" style="width:58px;height:58px;top:-4%;left:8%;--d:7s;--delay:.5s;--x:4px;--y:-8px"></div>
+            <div class="sphere">
+              <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&q=85" alt="Polerón beige Moda Expres">
+            </div>
+          </div>
+          <div class="hero-slider">
+            <span id="slideLabel">1 / 6</span>
+            <div class="slide-arrows">
+              <button class="slide-btn" type="button" onclick="changeSlide(-1)" aria-label="Anterior">‹</button>
+              <button class="slide-btn" type="button" onclick="changeSlide(1)" aria-label="Siguiente">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section class="section-block glass reveal" id="novedades">
+    <header class="section-head">
+      <h2>Explora por categorías</h2>
+      <p>Encuentra tu estilo</p>
+    </header>
+    <div class="cats-row" id="catsRow">
+      <a class="cat-item active" href="#catalogo" data-cat="todos">
+        <div class="cat-ring"><img class="cat-img" src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=200&q=80" alt="Hombre"></div>
+        <span class="cat-label">Hombre</span>
+      </a>
+      <a class="cat-item" href="#catalogo" data-cat="camisetas">
+  <div class="cat-ring">
+    <img 
+      class="cat-img" 
+      src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=300&q=80" 
+      alt="Ropa para mujer elegante"
+      loading="lazy"
+    >
+  </div>
+  <span class="cat-label">Mujer</span>
+      </a>
+      <a class="cat-item" href="#catalogo" data-cat="calzado">
+        <div class="cat-ring"><img class="cat-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&q=80" alt="Calzado"></div>
+        <span class="cat-label">Calzado</span>
+      </a>
+      <a class="cat-item" href="#catalogo" data-cat="accesorios">
+        <div class="cat-ring"><img class="cat-img" src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=200&q=80" alt="Accesorios"></div>
+        <span class="cat-label">Accesorios</span>
+      </a>
+      <a class="cat-item" href="#catalogo" data-cat="polerones">
+        <div class="cat-ring"><img class="cat-img" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=200&q=80" alt="Novedades"></div>
+        <span class="cat-label">Novedades</span>
+      </a>
+      <a class="cat-item" href="#ofertas" id="ofertas">
+        <div class="cat-ring"><img class="cat-img" src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=200&q=80" alt="Ofertas"></div>
+        <span class="cat-label">Ofertas</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="section-block glass reveal" id="catalogo">
+    <header class="section-head">
+      <h2>Catálogo</h2>
+      <p>Descubre nuestras mejores piezas</p>
+    </header>
+
+    <div class="catalog-layout">
+      <aside class="sidebar glass">
+        <h3 class="sidebar-title">Filtros</h3>
+        <p class="sidebar-sub">Navega por tipo de prenda</p>
+        <button class="filter-item active" data-filter="todos">Todos <span class="filter-count">48</span></button>
+        <button class="filter-item" data-filter="polerones">Polerones <span class="filter-count">12</span></button>
+        <button class="filter-item" data-filter="camisetas">Camisetas <span class="filter-count">10</span></button>
+        <button class="filter-item" data-filter="pantalones">Pantalones <span class="filter-count">10</span></button>
+        <button class="filter-item" data-filter="calzado">Calzado <span class="filter-count">8</span></button>
+        <button class="filter-item" data-filter="accesorios">Accesorios <span class="filter-count">8</span></button>
+        <a href="https://wa.me/50378227317?text=Hola%2C%20quiero%20ver%20todo%20el%20cat%C3%A1logo" target="_blank" rel="noopener" class="btn-ver-todo">Ver todo el catálogo →</a>
+      </aside>
+
+      <div>
+        <div class="sort-bar">
+          <select class="sort-select" aria-label="Ordenar">
+            <option>Más vendidos</option>
+            <option>Menor precio</option>
+            <option>Mayor precio</option>
+            <option>Novedades</option>
+          </select>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <section class="promo-card reveal" id="nosotros">
+    <div class="promo-inner">
+      <div class="promo-bag">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80" alt="Bolsa Moda Expres">
+      </div>
+      <div class="promo-center">
+        <p class="promo-tag">Exclusivo online</p>
+        <h2 class="promo-title"><em>10% OFF</em> en tu primera compra</h2>
+        <button type="button" class="promo-coupon" onclick="copyCoupon()">Usar cupón: EXPRES10</button>
+      </div>
+      <div class="promo-right">
+        <p class="promo-wa-text">
+          <strong>Escríbenos por WhatsApp</strong>
+          y compra fácil
+        </p>
+        <a class="btn-wa-glow" href="https://wa.me/50378227317?text=Hola%2C%20quiero%20usar%20el%20cup%C3%B3n%20EXPRES10" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-wrap glass reveal">
+    <div class="footer-trust">
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div>
+          <strong>Envíos rápidos</strong>
+          <span>A todo el país</span>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/></svg>
+        </div>
+        <div>
+          <strong>Cambios fáciles</strong>
+          <span>Hasta 30 días</span>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <div>
+          <strong>Pago 100% seguro</strong>
+          <span>Tus datos protegidos</span>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div>
+          <strong>Atención personalizada</strong>
+          <span>Escríbenos por WhatsApp</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo">MODA EXPRES</div>
+      <nav class="footer-links">
+        <a href="#">Términos y condiciones</a>
+        <a href="#">Política de privacidad</a>
+        <a href="#">Preguntas frecuentes</a>
+      </nav>
+      <p class="footer-copy">© 2024 Moda Expres. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</div>
+
+<div class="floating-wa">
+  <a href="https://wa.me/50378227317?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Moda%20Expres" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script>
+const WA = 'https://wa.me/50378227317';
+const products = [
+  { id: 1, name: 'Polerón Clásico', price: '$34.990', cat: 'polerones', img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&q=80', badge: 'NUEVO', sale: false },
+  { id: 2, name: 'Pantalón Jogger', price: '$29.990', cat: 'pantalones', img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=80', badge: '', sale: false },
+  { id: 3, name: 'Zapatillas Urban', price: '$49.990', cat: 'calzado', img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80', badge: 'NUEVO', sale: false },
+  { id: 4, name: 'Gorra Minimal', price: '$14.990', cat: 'accesorios', img: 'https://images.unsplash.com/photo-1521369909029-2afed882baee?w=400&q=80', badge: '', sale: false },
+  { id: 5, name: 'Camiseta Oversize', price: '$24.990', cat: 'camisetas', img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80', badge: 'OFERTA', sale: true },
+  { id: 6, name: 'Hoodie Premium', price: '$44.990', cat: 'polerones', img: 'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=400&q=80', badge: '', sale: false },
+  { id: 7, name: 'Shorts Cargo', price: '$32.990', cat: 'pantalones', img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80', badge: '', sale: false },
+  { id: 8, name: 'Bufanda Luxury', price: '$19.990', cat: 'accesorios', img: 'https://images.unsplash.com/photo-1603252109303-2751441dd157?w=400&q=80', badge: 'NUEVO', sale: false },
+];
+
+const heroSlides = [
+  { img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&q=85', alt: 'Polerón beige' },
+  { img: 'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=500&q=85', alt: 'Hoodie premium' },
+  { img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=85', alt: 'Camiseta' },
+  { img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=85', alt: 'Zapatillas' },
+  { img: 'https://images.unsplash.com/photo-1624378515194-6bb30553e21c?w=500&q=85', alt: 'Pantalón' },
+  { img: 'https://images.unsplash.com/photo-1521369909029-2afed882baee?w=500&q=85', alt: 'Gorra' },
+];
+
+let slideIndex = 0;
+let liked = new Set();
+
+function buildCard(p) {
+  const wa = `${WA}?text=${encodeURIComponent('Hola, quiero comprar: ' + p.name)}`;
+  const badge = p.badge ? `<span class="product-badge${p.sale ? ' sale' : ''}">${p.badge}</span>` : '';
+  return `
+    <article class="product-card" data-cat="${p.cat}">
+      <div class="product-img-wrap">
+        ${badge}
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <button type="button" class="product-like${liked.has(p.id) ? ' liked' : ''}" onclick="toggleLike(event,${p.id})" aria-label="Favorito">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="${liked.has(p.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <div class="product-dots"><span class="active"></span><span></span><span></span></div>
+      </div>
+      <div class="product-body">
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-price">${p.price}</p>
+        <a class="btn-details" href="${wa}" target="_blank" rel="noopener">Ver detalles <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </article>`;
+}
+
+function renderProducts(filter = 'todos') {
+  const list = filter === 'todos' ? products : products.filter(p => p.cat === filter);
+  document.getElementById('productsGrid').innerHTML = list.map(buildCard).join('');
+}
+
+function toggleLike(e, id) {
+  e.stopPropagation();
+  const btn = e.currentTarget;
+  if (liked.has(id)) {
+    liked.delete(id);
+    btn.classList.remove('liked');
+    btn.querySelector('svg').setAttribute('fill', 'none');
+  } else {
+    liked.add(id);
+    btn.classList.add('liked');
+    btn.querySelector('svg').setAttribute('fill', 'currentColor');
+  }
+}
+
+document.querySelectorAll('.filter-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-item').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(btn.dataset.filter);
+  });
+});
+
+document.querySelectorAll('.cat-item').forEach(el => {
+  el.addEventListener('click', e => {
+    const cat = el.dataset.cat;
+    if (!cat) return;
+    e.preventDefault();
+    document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    const filterBtn = document.querySelector(`.filter-item[data-filter="${cat}"]`);
+    if (filterBtn) filterBtn.click();
+    document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+let currentSlide = 0;
+function changeSlide(dir) {
+  currentSlide = (currentSlide + dir + heroSlides.length) % heroSlides.length;
+  const s = heroSlides[currentSlide];
+  document.querySelector('.sphere img').src = s.img;
+  document.querySelector('.sphere img').alt = s.alt;
+  document.getElementById('slideLabel').textContent = `${currentSlide + 1} / ${heroSlides.length}`;
+}
+
+function copyCoupon() {
+  navigator.clipboard?.writeText('EXPRES10').catch(() => {});
+  const btn = document.querySelector('.promo-coupon');
+  const orig = btn.textContent;
+  btn.textContent = '¡Cupón copiado!';
+  setTimeout(() => { btn.textContent = orig; }, 2000);
+}
+
+function openMobile() { document.getElementById('mobileMenu').classList.add('open'); }
+function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+renderProducts();
+</script>
+</body>
+</html>
